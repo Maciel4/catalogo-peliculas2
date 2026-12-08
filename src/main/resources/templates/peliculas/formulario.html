@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- VISTA: formulario para agregar o editar una película. -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${pelicula.id == null} ? 'Agregar película' : 'Editar película'">Película</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<main class="contenedor angosto">
+    <h1 th:text="${pelicula.id == null} ? 'Agregar película' : 'Editar película'">Película</h1>
+
+    <form th:action="@{/peliculas}" th:object="${pelicula}" method="post" class="formulario">
+        <input type="hidden" th:field="*{id}">
+
+        <label for="titulo">Título</label>
+        <input type="text" th:field="*{titulo}" th:errorclass="invalido">
+        <small class="error-campo" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></small>
+
+        <label for="director">Director</label>
+        <input type="text" th:field="*{director}" th:errorclass="invalido">
+        <small class="error-campo" th:if="${#fields.hasErrors('director')}" th:errors="*{director}"></small>
+
+        <div class="fila">
+            <div>
+                <label for="anio">Año</label>
+                <input type="number" th:field="*{anio}" th:errorclass="invalido">
+                <small class="error-campo" th:if="${#fields.hasErrors('anio')}" th:errors="*{anio}"></small>
+            </div>
+            <div>
+                <label for="duracion">Duración (min)</label>
+                <input type="number" th:field="*{duracion}" th:errorclass="invalido">
+                <small class="error-campo" th:if="${#fields.hasErrors('duracion')}" th:errors="*{duracion}"></small>
+            </div>
+        </div>
+
+        <label for="genero">Género</label>
+        <select th:field="*{genero}" th:errorclass="invalido">
+            <option value="">-- Selecciona --</option>
+            <option th:each="g : ${generos}" th:value="${g}" th:text="${g}"></option>
+        </select>
+        <small class="error-campo" th:if="${#fields.hasErrors('genero')}" th:errors="*{genero}"></small>
+
+        <div class="botones">
+            <button type="submit" class="boton">Guardar</button>
+            <a class="boton secundario" th:href="@{/peliculas}">Cancelar</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

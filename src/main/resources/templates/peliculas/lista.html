@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- VISTA: muestra la lista de películas que le manda el controlador. -->
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catálogo de películas</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<main class="contenedor">
+    <header class="encabezado">
+        <h1>Catálogo de películas</h1>
+        <a class="boton" th:href="@{/peliculas/nueva}">+ Agregar película</a>
+    </header>
+
+    <p class="aviso exito" th:if="${mensaje}" th:text="${mensaje}"></p>
+    <p class="aviso error" th:if="${error}" th:text="${error}"></p>
+
+    <form class="busqueda" th:action="@{/peliculas}" method="get">
+        <input type="text" name="buscar" th:value="${buscar}" placeholder="Buscar por título">
+        <button type="submit" class="boton secundario">Buscar</button>
+        <a th:if="${buscar}" th:href="@{/peliculas}">Quitar búsqueda</a>
+    </form>
+
+    <table th:if="${!peliculas.isEmpty()}">
+        <thead>
+        <tr>
+            <th>Título</th>
+            <th>Director</th>
+            <th>Año</th>
+            <th>Género</th>
+            <th>Duración</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${peliculas}">
+            <td th:text="${p.titulo}"></td>
+            <td th:text="${p.director}"></td>
+            <td th:text="${p.anio}"></td>
+            <td th:text="${p.genero}"></td>
+            <td th:text="${p.duracion} + ' min'"></td>
+            <td class="acciones">
+                <a th:href="@{/peliculas/{id}/editar(id=${p.id})}">Editar</a>
+                <form th:action="@{/peliculas/{id}/eliminar(id=${p.id})}" method="post"
+                      onsubmit="return confirm('¿Eliminar esta película?');">
+                    <button type="submit" class="enlace-peligro">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p class="vacio" th:if="${peliculas.isEmpty()}">No hay películas que mostrar.</p>
+</main>
+</body>
+</html>
